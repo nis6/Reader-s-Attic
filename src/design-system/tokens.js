@@ -38,6 +38,24 @@ export const color = {
   },
   danger: palette.coral,
   overlay: "rgba(5, 12, 13, 0.72)",
+  /** Reading status, used by the shelf, chips and the progress bar */
+  status: {
+    want: palette.marigold,
+    reading: palette.pine,
+    finished: palette.coral,
+  },
+  /** Ink used to draw generative spines. Order matters: spine colours are picked from it by hash. */
+  spine: [
+    palette.coral,
+    palette.pine,
+    palette.marigold,
+    palette.beige,
+    palette.night,
+    palette.haze,
+    palette.sand,
+    "#3E5C5F",
+  ],
+  wood: "rgba(245, 249, 233, 0.5)",
 };
 
 export const font = {
@@ -90,9 +108,14 @@ export const motion = {
   fast: "120ms",
   base: "200ms",
   slow: "400ms",
+  slower: "700ms",
   ease: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  /** Slight overshoot, for things that "pop" like a spine being pulled off the shelf */
+  spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+  /** Stagger step for lists that enter one after another */
+  stagger: 40,
 };
 
-export const zIndex = { base: 1, nav: 10, menu: 20, modal: 100 };
+export const zIndex = { base: 1, nav: 10, menu: 20, drawer: 50, modal: 100, toast: 200 };
 
 export const layout = { maxWidth: "72rem", gutter: "clamp(1rem, 4vw, 3rem)" };

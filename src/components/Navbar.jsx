@@ -96,8 +96,8 @@ const MenuLink = styled(NavLink)`
 `;
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/favourites", label: "Favourites" },
+  { to: "/shelf", label: "My shelf" },
+  { to: "/ask", label: "Ask the attic" },
   { to: "/search", label: "Search" },
   { to: "/design-system", label: "Design system" },
 ];

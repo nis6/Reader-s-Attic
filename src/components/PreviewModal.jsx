@@ -40,7 +40,7 @@ const PreviewModal = ({ book, onClose }) => {
   }, [book]);
 
   return (
-    <Modal open={Boolean(book)} onClose={onClose} labelledBy="preview-title">
+    <Modal open={Boolean(book)} onClose={onClose} labelledBy="preview-title" closeLabel="Close preview">
       {book && (
         <Stack $gap={5}>
           <Stack $gap={2} $align="flex-start">

@@ -1,30 +1,35 @@
 # Reader's Attic
 
-A cosy online library. You can search any book, read a preview, and keep your favourites on your own shelf.
+A cosy attic for your reading life. Tell it a mood and an AI librarian finds your next book. Photograph your real bookshelf and it draws your library, one generated spine at a time.
 
 I designed the screens, the illustrated scenes and the design system in Figma, then built them in React.
 
-![Reader's Attic home screen](docs/screenshots/home.png)
+![The living shelf](docs/screenshots/shelf.png)
 
 **Live demo:** _coming soon_ · **Figma:** [Reader's Attic](https://www.figma.com/file/0uttYmHnnO2NUIYM47Xo33/Library-App?node-id=83%3A1522)
 
 ## What it does
 
-- **Search** any book by title, author or topic through the Google Books API. The search is saved in the URL (`/search?q=...`), so you can share it. The page shows loading, empty, error and "no results" states.
-- **Favourites:** the bookmark on any card saves the book to your attic shelf. Favourites are stored in `localStorage`, so they stay after a refresh and stay in sync across open tabs.
-- **Preview:** opens Google's embedded book viewer in a dialog you can use from the keyboard. If Google has no preview for that edition, it links to Google Books.
-- **Responsive** from 360px phones to wide desktops. The home scene switches between three illustrations, one each for mobile, tablet and desktop.
-- **Accessible:** semantic landmarks, a skip link, visible focus rings, labelled icon buttons, `aria-pressed` on bookmarks, Escape to close the dialog and menu, and support for reduced motion.
+- **The living shelf** (`/shelf`). Every book you keep is drawn as a generative SVG spine. Page count sets the width, the genre picks the pattern, and the colour comes from the brand palette. Everything is seeded from the book's id, so a book looks the same on every device. Each book has a reading status (want to read, reading, finished), page progress, a private note and a "hard copy" bookplate. The stats (finished this year, pages read) are derived, never stored, so they can't drift.
+- **Ask the attic** (`/ask`). Describe a feeling ("a rainy Sunday, slow and tender") and Claude picks six books, each with a one-line reason. Each pick is matched on Google Books for a cover and a one-tap "add to shelf". The URL holds the mood, so you can share it.
+- **Add the books you own** (`/import`). Photograph your bookshelf, or paste a list of titles. Claude reads the spines, each title is matched on Google Books, and you confirm the list before anything is added. The photo is resized in the browser, read once and never stored.
+- **Search** any book by title, author or topic, with loading, empty, error and "no results" states.
+- **Fails soft.** Without an AI key, mood search falls back to a keyword search and photo import points to typed titles. Nothing breaks.
+- **Local-first.** The shelf lives in `localStorage`, syncs across tabs and needs no account. Old v1 favourites are migrated to the shelf automatically.
+- **Accessible:** arrow keys move along the shelf like a real one, dialogs trap focus and return it, status controls are real radio buttons, every spine has a spoken label, and all motion respects reduced-motion settings.
 
-| Search | Favourites |
-| --- | --- |
-| ![Search results](docs/screenshots/search.png) | ![Favourites](docs/screenshots/favourites.png) |
+| Book drawer | Import | Mobile |
+| --- | --- | --- |
+| ![Book drawer](docs/screenshots/book-drawer.png) | ![Import](docs/screenshots/import.png) | ![Mobile shelf](docs/screenshots/shelf-mobile.png) |
 
-| Menu | Preview |
-| --- | --- |
-| ![Blob menu](docs/screenshots/menu.png) | ![Preview dialog](docs/screenshots/preview.png) |
+## How the AI works
 
-_The covers and descriptions in these screenshots are sample data._
+Two small Netlify functions in [`netlify/functions`](netlify/functions) call Claude (`claude-opus-5-5`) with **structured outputs**, so every reply is valid JSON in a fixed schema. Server-side **fallbacks** retry a rare refused request on another model. The API key stays on the server, input is validated and size-capped, and each endpoint has a per-IP rate limit. The browser only ever sees book titles and reasons.
+
+| Endpoint | In | Out |
+| --- | --- | --- |
+| `POST /api/ask` | `{ mood }` | `{ intro, picks: [{ title, author, why }] }` |
+| `POST /api/read-shelf` | `{ image }` (data URL) | `{ note, books: [{ title, author, confidence }] }` |
 
 ## Design system
 
@@ -34,6 +39,9 @@ Every screen is built from a small design system in [`src/design-system`](src/de
 
 - **Tokens** ([`tokens.js`](src/design-system/tokens.js)) cover the colour palette and semantic colours, two typefaces (Kulim Park for display and Monda for reading), a 1.333 type scale, a 4px spacing grid, radii, shadows, breakpoints, motion and z-index.
 - **Theme:** the tokens reach every component through the styled-components `ThemeProvider`. There are mobile-first `media` helpers and an `accentCycle` for the brand's multicolour letters.
+- **Generative spines** ([`spine.js`](src/lib/spine.js)): seeded PRNG, six patterns, spine ink and status colours are tokens too.
+- **Motion:** `fast` to `slower` durations, a calm ease, one spring reserved for pulling a spine off the shelf, and a stagger step for lists.
+- **Illustrations:** every illustration, including the logo, was composed by me. I started from free SVG assets, then modified, restructured and recomposed them into new scenes in this palette.
 - **Components:** `Button` (solid, outline and ghost), `IconButton`, `Heading`, `Text`, `Eyebrow`, `AccentWord`, `Container`, `Stack`, `Card`, `SearchField`, `EmptyState`, `Skeleton` and `Modal`.
 
 ```jsx
@@ -48,7 +56,7 @@ import { Button, Card, Heading, Text } from "./design-system";
 
 ## Tech
 
-React 18, React Router 6, styled-components 6, Vite, ESLint and Prettier.
+React 18, React Router 6, styled-components 6, Vite, Netlify Functions, the Claude API (`@anthropic-ai/sdk`), ESLint and Prettier. Pages are code-split, so the shelf, AI and design-system code only loads when you visit them.
 
 ```
 src/
@@ -56,16 +64,20 @@ src/
   components/      app parts: Navbar, BookCard, BookGrid, PreviewModal, PageShell
   pages/           Home, Search, Favourites, DesignSystem, NotFound
   hooks/           useBookSearch (fetch, loading and error states, retry, cancels stale requests)
-  context/         FavouritesContext (localStorage + cross-tab sync)
-  lib/             Google Books client, embedded viewer loader
+  context/         ShelfContext (statuses, progress, notes, owned copies; localStorage + cross-tab sync)
+  lib/             spine generator, AI client, Google Books client, embedded viewer loader
+netlify/
+  functions/       ask-attic (mood → picks), read-shelf (photo → titles)
+  lib/             shared Claude call: structured outputs, fallbacks, error mapping
 ```
 
 ## Run it locally
 
 ```bash
 npm install
-cp .env.example .env   # optional: add your Google Books API key
-npm run dev
+cp .env.example .env   # optional: Google Books key, and ANTHROPIC_API_KEY for the AI features
+npx netlify dev        # runs the app and the AI functions together
+# or: npm run dev      # app only; AI features fall back gracefully
 ```
 
 Search works without a key on Google's anonymous quota. With a key you get a higher limit. Restrict the key to your domain in Google Cloud Console.

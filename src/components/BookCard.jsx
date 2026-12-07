@@ -2,7 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { BsBookmarkHeart, BsBookmarkHeartFill } from "react-icons/bs";
 import { Button, Card, Heading, IconButton, Stack, Text, media } from "../design-system";
-import { useFavourites } from "../context/FavouritesContext";
+import { useShelf } from "../context/ShelfContext";
 
 const Layout = styled(Card)`
   display: grid;
@@ -59,8 +59,8 @@ const Meta = styled(Text)`
 `;
 
 const BookCard = ({ book, onPreview }) => {
-  const { isFavourite, toggleFavourite } = useFavourites();
-  const saved = isFavourite(book.id);
+  const { getEntry, toggleBook } = useShelf();
+  const saved = Boolean(getEntry(book.id));
   const meta = [book.year, book.pageCount && `${book.pageCount} pages`].filter(Boolean).join(" · ");
 
   return (
@@ -108,8 +108,9 @@ const BookCard = ({ book, onPreview }) => {
       <Bookmark
         $tone={saved ? "accent" : undefined}
         aria-pressed={saved}
-        aria-label={saved ? `Remove ${book.title} from favourites` : `Save ${book.title} to favourites`}
-        onClick={() => toggleFavourite(book)}
+        aria-label={saved ? `Take ${book.title} off your shelf` : `Add ${book.title} to your shelf`}
+        title={saved ? "On your shelf" : "Add to shelf"}
+        onClick={() => toggleBook(book)}
       >
         {saved ? <BsBookmarkHeartFill /> : <BsBookmarkHeart />}
       </Bookmark>
