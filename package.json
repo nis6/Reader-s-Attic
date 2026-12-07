@@ -1,41 +1,34 @@
 {
+  "name": "readers-attic",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
-  "name": "ipsum_library",
-  "version": "1.0.0",
-  "description": "",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "format": " prettier --write \"**/*.{js,jsx,json}\" ",
-    "lint": "eslint \"src/**/*.{js,jsx}\" --quiet",
-    "dev": "parcel public/index.html --no-cache --open chrome",
-    "build": "./node_modules/.bin/parcel build ./public/index.html"
-  },
-  "keywords": [],
-  "author": "",
+  "description": "Reader's Attic: a cosy book search and favourites app with a custom design system.",
+  "author": "Nisha Chauhan",
   "license": "ISC",
-  "devDependencies": {
-    "@babel/core": "^7.12.16",
-    "@babel/preset-react": "^7.12.13",
-    "eslint-plugin-import": "^2.22.1",
-    "eslint-plugin-jsx-a11y": "^6.4.1",
-    "eslint-plugin-react": "^7.22.0",
-    "prettier": "^2.5.1"
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint \"src/**/*.{js,jsx}\"",
+    "format": "prettier --write \"src/**/*.{js,jsx,json}\""
   },
   "dependencies": {
-    "@chakra-ui/react": "^2.2.1",
-    "@emotion/react": "^11.9.3",
-    "@emotion/styled": "^11.9.3",
-    "framer-motion": "^3.10.6",
-    "history": "^5.2.0",
-    "polished": "^4.1.3",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-icons": "^4.3.1",
-    "react-router-dom": "^6.0.0-beta.8",
-    "styled-components": "^5.3.3",
-    "parcel": "^1.12.3"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.3.0",
+    "react-router-dom": "^6.28.0",
+    "styled-components": "^6.1.13"
   },
-  "browserslist": [
-    "last 2 Chrome versions"
-  ]
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "prettier": "^3.3.3",
+    "vite": "^5.4.11"
+  }
 }
