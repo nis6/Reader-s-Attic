@@ -11,8 +11,8 @@ I designed the screens, the illustrated scenes and the design system in Figma, t
 ## What it does
 
 - **The living shelf** (`/shelf`). Every book you keep is drawn as a generative SVG spine. Page count sets the width, the genre picks the pattern, and the colour comes from the brand palette. Everything is seeded from the book's id, so a book looks the same on every device. Each book has a reading status (want to read, reading, finished), page progress, a private note and a "hard copy" bookplate. The stats (finished this year, pages read) are derived, never stored, so they can't drift.
-- **Ask the attic** (`/ask`). Describe a feeling ("a rainy Sunday, slow and tender") and Claude picks six books, each with a one-line reason. Each pick is matched on Google Books for a cover and a one-tap "add to shelf". The URL holds the mood, so you can share it.
-- **Add the books you own** (`/import`). Photograph your bookshelf, or paste a list of titles. Claude reads the spines, each title is matched on Google Books, and you confirm the list before anything is added. The photo is resized in the browser, read once and never stored.
+- **Ask the attic** (`/ask`). Describe a feeling ("a rainy Sunday, slow and tender") and an AI librarian picks six books, each with a one-line reason. Each pick is matched on Google Books for a cover and a one-tap "add to shelf". The URL holds the mood, so you can share it.
+- **Add the books you own** (`/import`). Photograph your bookshelf, or paste a list of titles. A vision model reads the spines, each title is matched on Google Books, and you confirm the list before anything is added. The photo is resized in the browser, read once and never stored.
 - **Search** any book by title, author or topic, with loading, empty, error and "no results" states.
 - **Fails soft.** Without an AI key, mood search falls back to a keyword search and photo import points to typed titles. Nothing breaks.
 - **Local-first.** The shelf lives in `localStorage`, syncs across tabs and needs no account. Old v1 favourites are migrated to the shelf automatically.
@@ -24,7 +24,7 @@ I designed the screens, the illustrated scenes and the design system in Figma, t
 
 ## How the AI works
 
-Two small Netlify functions in [`netlify/functions`](netlify/functions) call Claude (`claude-opus-5-5`) with **structured outputs**, so every reply is valid JSON in a fixed schema. Server-side **fallbacks** retry a rare refused request on another model. The API key stays on the server, input is validated and size-capped, and each endpoint has a per-IP rate limit. The browser only ever sees book titles and reasons.
+Two small Netlify functions in [`netlify/functions`](netlify/functions) call open-source models on [Groq](https://groq.com) (free tier): `openai/gpt-oss-120b` for mood picks and `qwen/qwen3.8-27b` for reading shelf photos. Both use **strict JSON-schema outputs**, so every reply is valid JSON in a fixed schema. Models can be swapped with `GROQ_TEXT_MODEL` / `GROQ_VISION_MODEL`, and if a model is retired the app falls back instead of breaking. The API key stays on the server, input is validated and size-capped, and each endpoint has a per-IP rate limit. The browser only ever sees book titles and reasons.
 
 | Endpoint | In | Out |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ import { Button, Card, Heading, Text } from "./design-system";
 
 ## Tech
 
-React 18, React Router 6, styled-components 6, Vite, Netlify Functions, the Claude API (`@anthropic-ai/sdk`), ESLint and Prettier. Pages are code-split, so the shelf, AI and design-system code only loads when you visit them.
+React 18, React Router 6, styled-components 6, Vite, Netlify Functions, Groq (gpt-oss, Qwen vision), ESLint and Prettier. Pages are code-split, so the shelf, AI and design-system code only loads when you visit them.
 
 ```
 src/
@@ -68,14 +68,14 @@ src/
   lib/             spine generator, AI client, Google Books client, embedded viewer loader
 netlify/
   functions/       ask-attic (mood → picks), read-shelf (photo → titles)
-  lib/             shared Claude call: structured outputs, fallbacks, error mapping
+  lib/             shared Groq call: strict JSON-schema outputs, model config, error mapping
 ```
 
 ## Run it locally
 
 ```bash
 npm install
-cp .env.example .env   # optional: Google Books key, and ANTHROPIC_API_KEY for the AI features
+cp .env.example .env   # optional: Google Books key, and GROQ_API_KEY for the AI features
 npx netlify dev        # runs the app and the AI functions together
 # or: npm run dev      # app only; AI features fall back gracefully
 ```

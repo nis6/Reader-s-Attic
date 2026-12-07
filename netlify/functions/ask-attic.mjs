@@ -1,4 +1,4 @@
-import { askForJson, hasKey, json, toErrorResponse } from "../lib/claude.mjs";
+import { askForJson, hasKey, json, toErrorResponse } from "../lib/ai.mjs";
 
 /**
  * POST /api/ask  { mood: string }
@@ -53,8 +53,9 @@ export default async (req) => {
   try {
     const result = await askForJson({
       system: SYSTEM,
-      content: [{ type: "text", text: `The reader says: """${mood}"""` }],
+      content: `The reader says: """${mood}"""`,
       schema: SCHEMA,
+      name: "book_picks",
     });
     return json({ intro: result.intro, picks: (result.picks ?? []).slice(0, 6) });
   } catch (error) {

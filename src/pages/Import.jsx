@@ -244,8 +244,8 @@ const Import = () => {
                   )}
                 </Drop>
                 <Text id={`${uid}-tip`} $size="sm" $tone="muted">
-                  Tip: shoot straight on, in good light, one shelf at a time. Your photo is read once by Claude and
-                  never stored.
+                  Tip: shoot straight on, in good light, one shelf at a time. Your photo is read once by an AI vision
+                  model and never stored.
                 </Text>
                 <div>
                   <Button $variant="solid" disabled={!file || busy} onClick={readPhoto}>

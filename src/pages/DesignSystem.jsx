@@ -107,7 +107,6 @@ const patternGenres = PATTERNS.map((p) => {
   return { pattern: p, genre: genres.find((g) => PATTERNS[hash(g) % PATTERNS.length] === p) };
 });
 
-
 const Section = styled.section`
   display: grid;
   gap: ${({ theme }) => theme.space[5]};
