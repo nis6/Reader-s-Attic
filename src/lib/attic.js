@@ -54,3 +54,24 @@ export async function mapLimit(items, limit, fn) {
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
   return out;
 }
+
+/** Read a page's title, site and image through /api/unfurl. Falls back to the hostname if the function is unreachable. */
+export async function unfurl(url, { signal } = {}) {
+  const fallback = () => {
+    try {
+      return { url, site: new URL(url).hostname.replace(/^www\./, ""), title: "", partial: true };
+    } catch {
+      return null;
+    }
+  };
+  try {
+    const res = await fetch(`/api/unfurl?url=${encodeURIComponent(url)}`, { signal });
+    if (res.status === 404) return fallback();
+    const data = await res.json();
+    if (!res.ok) return { ...fallback(), error: data.error };
+    return data;
+  } catch (error) {
+    if (error.name === "AbortError") throw error;
+    return fallback();
+  }
+}

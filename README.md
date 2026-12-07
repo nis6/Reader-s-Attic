@@ -13,10 +13,13 @@ I designed the screens, the illustrated scenes and the design system in Figma, t
 - **The living shelf** (`/shelf`). Every book you keep is drawn as a generative SVG spine. Page count sets the width, the genre picks the pattern, and the colour comes from the brand palette. Everything is seeded from the book's id, so a book looks the same on every device. Each book has a reading status (want to read, reading, finished), page progress, a private note and a "hard copy" bookplate. The stats (finished this year, pages read) are derived, never stored, so they can't drift.
 - **Ask the attic** (`/ask`). Describe a feeling ("a rainy Sunday, slow and tender") and Claude picks six books, each with a one-line reason. Each pick is matched on Google Books for a cover and a one-tap "add to shelf". The URL holds the mood, so you can share it.
 - **Add the books you own** (`/import`). Photograph your bookshelf, or paste a list of titles. Claude reads the spines, each title is matched on Google Books, and you confirm the list before anything is added. The photo is resized in the browser, read once and never stored.
+- **The clippings wall** (`/clippings`). A commonplace book for the web: pin articles, essays and Substack posts as paper clippings, each with **your thought** and an optional quote on a ruled index card. Paste a link, or use the **bookmarklet** to clip any page in one click (selected text becomes the quote). A server function reads the page's title, site and image, with SSRF protection, a timeout and a size cap. Search runs across your thoughts, not just titles.
 - **Search** any book by title, author or topic, with loading, empty, error and "no results" states.
 - **Fails soft.** Without an AI key, mood search falls back to a keyword search and photo import points to typed titles. Nothing breaks.
 - **Local-first.** The shelf lives in `localStorage`, syncs across tabs and needs no account. Old v1 favourites are migrated to the shelf automatically.
 - **Accessible:** arrow keys move along the shelf like a real one, dialogs trap focus and return it, status controls are real radio buttons, every spine has a spoken label, and all motion respects reduced-motion settings.
+
+![The clippings wall](docs/screenshots/clippings.png)
 
 | Book drawer | Import | Mobile |
 | --- | --- | --- |
@@ -30,6 +33,7 @@ Two small Netlify functions in [`netlify/functions`](netlify/functions) call Cla
 | --- | --- | --- |
 | `POST /api/ask` | `{ mood }` | `{ intro, picks: [{ title, author, why }] }` |
 | `POST /api/read-shelf` | `{ image }` (data URL) | `{ note, books: [{ title, author, confidence }] }` |
+| `GET /api/unfurl?url=` | a public link | `{ url, title, site, author, description, image }` (no AI) |
 
 ## Design system
 
@@ -67,7 +71,7 @@ src/
   context/         ShelfContext (statuses, progress, notes, owned copies; localStorage + cross-tab sync)
   lib/             spine generator, AI client, Google Books client, embedded viewer loader
 netlify/
-  functions/       ask-attic (mood → picks), read-shelf (photo → titles)
+  functions/       ask-attic (mood → picks), read-shelf (photo → titles), unfurl (link → title, site, image)
   lib/             shared Claude call: structured outputs, fallbacks, error mapping
 ```
 

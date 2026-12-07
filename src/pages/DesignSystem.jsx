@@ -20,6 +20,7 @@ import {
 import { illustrations, sampleCover } from "../assets";
 import { BsBookmarkHeart, BsBookmarkHeartFill } from "react-icons/bs";
 import Spine from "../components/Spine";
+import Clipping from "../components/Clipping";
 import { PATTERNS, hash } from "../lib/spine";
 
 const Gallery = styled.ul`
@@ -106,7 +107,6 @@ const patternGenres = PATTERNS.map((p) => {
   ];
   return { pattern: p, genre: genres.find((g) => PATTERNS[hash(g) % PATTERNS.length] === p) };
 });
-
 
 const Section = styled.section`
   display: grid;
@@ -402,6 +402,23 @@ const DesignSystem = () => {
                 Outlined surface with a soft lift on hover.
               </Text>
             </Card>
+          </Stack>
+          <Stack $gap={3} style={{ maxWidth: "20rem" }}>
+            <Eyebrow>Clipping (pattern)</Eyebrow>
+            <Text $size="sm" $tone="muted">
+              Paper with a seeded tilt, torn edge and pin colour. The quote sits on a ruled index card.
+            </Text>
+            <div style={{ paddingTop: "0.75rem" }}>
+              <Clipping
+                clip={{
+                  id: "ds-clipping",
+                  site: "Example Weekly",
+                  title: "A piece that stayed with me",
+                  thought: "Your own thought is the point of every clipping.",
+                  quote: "A line worth keeping lives here.",
+                }}
+              />
+            </div>
           </Stack>
           <Stack $gap={3} style={{ maxWidth: "36rem" }}>
             <Eyebrow>Book card (pattern)</Eyebrow>
