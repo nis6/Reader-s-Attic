@@ -76,7 +76,7 @@ const Thinking = styled.div`
   }
 `;
 
-/** A little row of spines bobbing while Claude thinks: the loading state is on-brand, not a spinner. */
+/** A little row of spines bobbing while the AI thinks: the loading state is on-brand, not a spinner. */
 const LibrarianThinking = () => (
   <Stack $align="center" $gap={4} role="status">
     <Thinking aria-hidden="true">
@@ -257,8 +257,8 @@ const Ask = () => {
                 ))}
               </Picks>
               <Text $size="sm" $tone="muted">
-                Picks by Claude, an AI model. It can be wrong about details, so check a book before you buy it. Book
-                data from Google Books.
+                Picks by an open-source AI model (gpt-oss, via Groq). It can be wrong about details, so check a book
+                before you buy it. Book data from Google Books.
               </Text>
             </Stack>
           )}
