@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Vite 5 needs Node 18+; the site was created with an older default.
+[build.environment]
+  NODE_VERSION = "20"
+
+# Single-page app: send every route to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,5 +1,5 @@
 {
-  "short_name": "Library",
+  "short_name": "Reader's Attic",
   "name": "Reader's Attic",
   "icons": [
     {
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": ""
+  "theme_color": "#0D1F22",
+  "background_color": "#0D1F22"
 }

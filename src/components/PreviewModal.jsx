@@ -1,72 +1,70 @@
-import ReactDOM from "react-dom";
-import { AiFillCloseSquare } from "react-icons/ai";
-import Viewer from "./Viewer";
+import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
-import { colors } from "../utilities";
-import { home_illustrations } from "../assets";
-const modalRoot = document.getElementById("modal");
+import { Button, Heading, Modal, Skeleton, Stack, Text } from "../design-system";
+import { illustrations } from "../assets";
+import { loadGoogleViewer } from "../lib/loadGoogleViewer";
 
-const PreviewContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  justify-content: center;
-  align-items: center;
-  border: solid 1px red;
-  width: 80vw;
-  height: 94vh;
-  background-color: ${colors.beige100};
+const Canvas = styled.div`
+  width: 100%;
+  height: min(70vh, 44rem);
+  border-radius: ${({ theme }) => theme.radius.md};
+  overflow: hidden;
+  background: ${({ theme }) => theme.color.text};
+  display: ${({ $hidden }) => ($hidden ? "none" : "block")};
 `;
 
-export const ButtonDark = styled.button`
-  background: transparent;
-  cursor: pointer;
-  border: none;
-  padding: 0.6rem;
-  color: ${colors.indianred};
-  &:hover {
-    opacity: 0.8;
-    transition: all 0.3s ease;
-  }
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  z-index: 2000;
-`;
+/** Embedded Google Books preview, with loading and "not available" states. */
+const PreviewModal = ({ book, onClose }) => {
+  const canvasRef = useRef(null);
+  const [status, setStatus] = useState("loading");
 
-export const Overlay = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(128, 128, 128, 0.3);
-`;
+  useEffect(() => {
+    if (!book) return undefined;
+    let cancelled = false;
+    setStatus("loading");
+    loadGoogleViewer()
+      .then((books) => {
+        if (cancelled || !canvasRef.current) return;
+        const viewer = new books.DefaultViewer(canvasRef.current);
+        const id = book.isbn ? `ISBN:${book.isbn}` : book.id;
+        viewer.load(
+          id,
+          () => !cancelled && setStatus("unavailable"),
+          () => !cancelled && setStatus("ready"),
+        );
+      })
+      .catch(() => !cancelled && setStatus("unavailable"));
+    return () => {
+      cancelled = true;
+    };
+  }, [book]);
 
-const PreviewModal = ({ identifier, showModal, ontheClose }) => {
-  if (!showModal) {
-    console.log("No Modal to be shown!");
-    return null;
-  }
-  console.log("Reached Modal!");
-  return ReactDOM.createPortal(
-    <Overlay>
-      <PreviewContainer>
-        <img
-          src={home_illustrations.preview}
-          alt="preview"
-          style={{ width: "15%", marginBottom: "1rem" }}
-        />
-        <ButtonDark type="submit" onClick={ontheClose}>
-          <AiFillCloseSquare size="1.8rem" />
-        </ButtonDark>
-        <Viewer identifier={identifier} />
-      </PreviewContainer>
-    </Overlay>,
-    modalRoot
+  return (
+    <Modal open={Boolean(book)} onClose={onClose} labelledBy="preview-title">
+      {book && (
+        <Stack $gap={5}>
+          <Stack $gap={2} $align="flex-start">
+            <img src={illustrations.previewWordmark} alt="" style={{ width: "9rem" }} />
+            <Heading as="h2" id="preview-title" $size="xl">
+              {book.title}
+            </Heading>
+          </Stack>
+          {status === "loading" && <Skeleton $h="min(70vh, 44rem)" $radius="md" />}
+          {status === "unavailable" && (
+            <Stack $align="center" $gap={4} style={{ textAlign: "center", padding: "3rem 1rem" }}>
+              <img src={illustrations.ideaReader} alt="" style={{ width: "min(16rem, 60vw)" }} />
+              <Text>Google doesn&apos;t have a readable preview for this edition.</Text>
+              {book.infoLink && (
+                <Button as="a" href={book.infoLink} target="_blank" rel="noreferrer">
+                  Open on Google Books
+                </Button>
+              )}
+            </Stack>
+          )}
+          <Canvas ref={canvasRef} $hidden={status !== "ready"} />
+        </Stack>
+      )}
+    </Modal>
   );
 };
 
