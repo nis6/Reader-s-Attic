@@ -7,6 +7,7 @@ import { AccentWord, Button, Card, Eyebrow, Heading, Modal, Stack, Text, media }
 import { useClippings } from "../context/ClippingsContext";
 import { unfurl } from "../lib/attic";
 import { sampleClippings } from "../lib/sampleClippings";
+import PushPin from "../components/PushPin";
 
 const Field = styled.input`
   width: 100%;
@@ -328,7 +329,7 @@ const Clippings = () => {
               onClick={(e) => e.preventDefault()}
               title="Drag me to your bookmarks bar"
             >
-              📌 Clip to Reader&apos;s Attic
+              <PushPin size={22} outline="currentColor" /> Clip to Reader&apos;s Attic
             </Bookmarklet>
           </div>
         </Stack>

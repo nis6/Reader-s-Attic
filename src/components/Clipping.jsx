@@ -1,6 +1,7 @@
 import React, { memo } from "react";
 import styled from "styled-components";
 import { hash, seeded } from "../lib/spine";
+import PushPin from "./PushPin";
 import { color } from "../design-system/tokens";
 
 /**
@@ -71,16 +72,12 @@ const Sheet = styled.div`
   clip-path: ${({ $edge }) => $edge};
 `;
 
-const Pin = styled.span`
+const Pin = styled(PushPin)`
   position: absolute;
-  top: -7px;
+  top: -6px;
   left: ${({ $x }) => $x}%;
   z-index: 1;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.55), transparent 45%), ${({ $c }) => $c};
-  box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
 `;
 
 const Site = styled.span`
@@ -147,7 +144,7 @@ const Clipping = ({ clip, onOpen, index = 0 }) => {
       aria-label={`${clip.title || clip.site}. ${clip.thought ? `Your thought: ${clip.thought}` : "No thought yet"}. Open`}
       style={{ animationDelay: `${index * 50}ms` }}
     >
-      <Pin $c={look.pin} $x={look.pinX} aria-hidden="true" />
+      <Pin color={look.pin} $x={look.pinX} size={32} />
       <Sheet $edge={look.edge}>
         <Site>
           {clip.site}
