@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reader's Attic</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kulim+Park:wght@300;400&family=Monda:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon32.png" alt="" width="24" height="24" />
+      <span>Reader's <b>Attic</b></span>
+    </header>
+
+    <main id="main">
+      <p class="eyebrow" id="site"></p>
+      <h1 id="title">…</h1>
+
+      <blockquote id="quote" hidden></blockquote>
+
+      <label for="thought">Your thought <span class="muted">(optional)</span></label>
+      <textarea id="thought" rows="3" maxlength="600" placeholder="What did it make you think?"></textarea>
+
+      <div class="actions">
+        <button id="save-quote" class="solid" hidden>Save quote</button>
+        <button id="save-article" class="solid">Save article</button>
+        <button id="save-book" class="ghost" hidden>Add as a book</button>
+      </div>
+      <p class="hint">Tip: select text first to save it as a quote. Shortcut <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.</p>
+    </main>
+
+    <main id="blocked" hidden>
+      <h1>Nothing to save here</h1>
+      <p class="muted">Chrome doesn't let extensions read this kind of page. Open an article and try again.</p>
+    </main>
+
+    <footer>
+      <a href="#" id="open">Open my attic ↗</a>
+      <a href="options.html" target="_blank">Settings</a>
+    </footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

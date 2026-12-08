@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useMemo } from "react";
+import { useSyncedList } from "../hooks/useSyncedList";
 
 /**
  * The shelf is the heart of the app: every book a reader keeps, with a reading status,
@@ -37,10 +38,9 @@ function toEntry(book, status = "want", extra = {}) {
   };
 }
 
-function readStored() {
+/** v1 stored a flat list of favourites. Every old favourite becomes a "want to read" entry. */
+function readLegacy() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (Array.isArray(saved)) return saved;
     const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY));
     if (Array.isArray(legacy)) return legacy.map((b) => toEntry(b));
   } catch {
@@ -50,28 +50,19 @@ function readStored() {
 }
 
 export function ShelfProvider({ children }) {
-  const [shelf, setShelf] = useState(readStored);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(shelf));
-    } catch {
-      /* storage full or blocked (private mode): the shelf still works for this session */
-    }
-  }, [shelf]);
-
-  useEffect(() => {
-    const onStorage = (e) => e.key === STORAGE_KEY && setShelf(readStored());
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  const [shelf, setShelf, whenSynced, syncStatus] = useSyncedList({
+    storageKey: STORAGE_KEY,
+    collectionName: "shelf",
+    sortField: "addedAt",
+    initialLocal: readLegacy,
+  });
 
   const getEntry = useCallback((id) => shelf.find((b) => b.id === id) ?? null, [shelf]);
 
   const addBook = useCallback(
     (book, status = "want", extra) =>
       setShelf((list) => (list.some((b) => b.id === book.id) ? list : [toEntry(book, status, extra), ...list])),
-    [],
+    [setShelf],
   );
 
   /** Add many books at once, e.g. from a shelf photo. Books already on the shelf are marked as owned. */
@@ -85,10 +76,10 @@ export function ShelfProvider({ children }) {
           .map((b) => toEntry(b, "want", { owned: true }));
         return [...fresh, ...updated];
       }),
-    [],
+    [setShelf],
   );
 
-  const removeBook = useCallback((id) => setShelf((list) => list.filter((b) => b.id !== id)), []);
+  const removeBook = useCallback((id) => setShelf((list) => list.filter((b) => b.id !== id)), [setShelf]);
 
   const updateBook = useCallback(
     (id, patch) =>
@@ -113,13 +104,13 @@ export function ShelfProvider({ children }) {
           return next;
         }),
       ),
-    [],
+    [setShelf],
   );
 
   /** Add several ready-made entries at once (used by the sample shelf). Skips books already shelved. */
   const addEntries = useCallback(
     (entries) => setShelf((list) => [...list, ...entries.filter((e) => !list.some((b) => b.id === e.id))]),
-    [],
+    [setShelf],
   );
 
   const toggleBook = useCallback(
@@ -127,12 +118,23 @@ export function ShelfProvider({ children }) {
       setShelf((list) =>
         list.some((b) => b.id === book.id) ? list.filter((b) => b.id !== book.id) : [toEntry(book), ...list],
       ),
-    [],
+    [setShelf],
   );
 
   const value = useMemo(
-    () => ({ shelf, getEntry, addBook, addEntries, importOwned, removeBook, updateBook, toggleBook }),
-    [shelf, getEntry, addBook, addEntries, importOwned, removeBook, updateBook, toggleBook],
+    () => ({
+      shelf,
+      getEntry,
+      addBook,
+      addEntries,
+      importOwned,
+      removeBook,
+      updateBook,
+      toggleBook,
+      whenSynced,
+      syncStatus,
+    }),
+    [shelf, getEntry, addBook, addEntries, importOwned, removeBook, updateBook, toggleBook, whenSynced, syncStatus],
   );
   return <ShelfContext.Provider value={value}>{children}</ShelfContext.Provider>;
 }

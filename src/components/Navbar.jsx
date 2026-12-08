@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { IoBookOutline, IoBookSharp } from "react-icons/io5";
 import { IconButton } from "../design-system";
 import { illustrations } from "../assets";
+import AccountChip from "./AccountChip";
 
 const Bar = styled.header`
   position: relative;
@@ -130,14 +131,17 @@ const Navbar = () => {
         <img src={illustrations.blob} alt="" />
       </Blob>
       <MenuArea ref={menuRef} aria-label="Main">
-        <IconButton
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="main-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? <IoBookOutline /> : <IoBookSharp />}
-        </IconButton>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <AccountChip />
+          <IconButton
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="main-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <IoBookOutline /> : <IoBookSharp />}
+          </IconButton>
+        </div>
         {open && (
           <MenuGrid id="main-menu">
             {links.map((l) => (

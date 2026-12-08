@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reader's Attic settings</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kulim+Park:wght@300;400&family=Monda:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="popup.css" />
+    <style>
+      body { width: auto; max-width: 520px; margin: 40px auto; }
+      input { width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Where is your attic?</h1>
+      <p class="muted">The address of your Reader's Attic. Change it to try a deploy preview, or to use your own copy.</p>
+      <label for="attic">Attic address</label>
+      <input id="attic" type="url" placeholder="https://readers-attic.netlify.app" />
+      <div class="actions">
+        <button id="save" class="solid">Save</button>
+        <button id="reset" class="ghost">Reset to default</button>
+      </div>
+      <p id="status" class="hint" role="status"></p>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
