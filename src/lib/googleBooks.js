@@ -35,3 +35,17 @@ export async function searchBooks(query, { signal } = {}) {
   const data = await res.json();
   return (data.items ?? []).map(toBook);
 }
+
+/** Find the single best Google Books match for a title (and author, if known). Returns null when nothing fits. */
+export async function findBook(title, author, { signal } = {}) {
+  const clean = (s) => s.replace(/["]/g, "").trim();
+  const q = [`intitle:${clean(title)}`, author ? `inauthor:${clean(author)}` : ""].filter(Boolean).join("+");
+  const params = new URLSearchParams({ q, maxResults: "3", printType: "books" });
+  if (API_KEY) params.set("key", API_KEY);
+  const res = await fetch(`${API_URL}?${params}`, { signal });
+  if (!res.ok) throw new Error("We couldn't reach the library.");
+  const data = await res.json();
+  const books = (data.items ?? []).map(toBook);
+  // Prefer an edition with a cover and a page count: it draws a better spine.
+  return books.find((b) => b.cover && b.pageCount) ?? books[0] ?? null;
+}

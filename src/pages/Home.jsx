@@ -54,15 +54,18 @@ const Home = () => (
           <AccentWord accent={[1, 5]}>ATTIC</AccentWord>
         </Title>
         <Intro>
-          Here is your space-ship. It takes you to a unique digital space, where you zone into a world full of words
-          &amp; tales.
+          A cosy attic for your reading life. Tell it a mood and it finds your next book. Show it your bookshelf and it
+          draws your library, one spine at a time. Pin the articles that stay with you, with what you thought.
         </Intro>
         <Stack $direction="row" $gap={3} $wrap>
-          <Button as={Link} to="/search" $variant="solid">
-            Search the library
+          <Button as={Link} to="/ask" $variant="solid">
+            Ask the attic
           </Button>
-          <Button as={Link} to="/favourites">
-            My favourites
+          <Button as={Link} to="/shelf">
+            Open my shelf
+          </Button>
+          <Button as={Link} to="/import" $variant="ghost">
+            Photograph my books
           </Button>
         </Stack>
         <Socials />

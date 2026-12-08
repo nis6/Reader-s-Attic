@@ -96,9 +96,9 @@ const MenuLink = styled(NavLink)`
 `;
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/favourites", label: "Favourites" },
-  { to: "/search", label: "Search" },
+  { to: "/shelf", label: "My shelf" },
+  { to: "/clippings", label: "Clippings" },
+  { to: "/ask", label: "Ask the attic" },
   { to: "/design-system", label: "Design system" },
 ];
 
