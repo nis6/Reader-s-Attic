@@ -97,8 +97,8 @@ const MenuLink = styled(NavLink)`
 
 const links = [
   { to: "/shelf", label: "My shelf" },
+  { to: "/clippings", label: "Clippings" },
   { to: "/ask", label: "Ask the attic" },
-  { to: "/search", label: "Search" },
   { to: "/design-system", label: "Design system" },
 ];
 
