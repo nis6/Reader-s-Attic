@@ -188,7 +188,7 @@ const Clipping = ({ clip, onOpen, index = 0 }) => {
         onClick={() => onOpen?.(clip)}
         aria-label={`Quote: ${clip.quote}. From ${clip.title || clip.site}. Open`}
       >
-        <Pin $c={look.pin} $x={look.pinX} aria-hidden="true" />
+        <Pin color={look.pin} $x={look.pinX} size={32} />
         <Card>
           <Passage>{clip.quote}</Passage>
           {clip.thought && <Thought>{clip.thought}</Thought>}
