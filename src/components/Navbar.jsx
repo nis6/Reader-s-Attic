@@ -16,7 +16,7 @@ const Bar = styled.header`
 
 const Logo = styled(Link)`
   display: block;
-  width: clamp(5.5rem, 9vw, 7rem);
+  width: clamp(4rem, 6vw, 5rem);
   border-radius: ${({ theme }) => theme.radius.sm};
 `;
 

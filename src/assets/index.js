@@ -4,7 +4,7 @@ import homeMobile from "./home/mobileHome.svg";
 import github from "./home/icons8-github.svg";
 import linkedin from "./home/icons8-linkedin.svg";
 import twitter from "./home/icons8-twitter.svg";
-import logo from "./home/logo.svg";
+import logo from "./home/logo-mark.svg";
 import readingFavourites from "./home/author.svg";
 import blob from "./blob.svg";
 import bookshelf from "./bookshelf.svg";
