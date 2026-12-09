@@ -24,9 +24,9 @@ const Title = styled(Heading)`
 `;
 
 const Intro = styled(Text)`
-  max-width: 26rem;
-  font-size: ${({ theme }) => theme.fontSize.lg};
-  line-height: ${({ theme }) => theme.lineHeight.relaxed};
+  max-width: 28rem;
+  font-size: ${({ theme }) => theme.fontSize.md};
+  line-height: ${({ theme }) => theme.lineHeight.normal};
 `;
 
 const Scene = styled.picture`
@@ -41,6 +41,15 @@ const Scene = styled.picture`
     right: 0;
     bottom: 0;
     z-index: -1;
+  }
+`;
+
+const SocialCorner = styled.div`
+  justify-self: end;
+  ${media.lg} {
+    position: absolute;
+    right: 0;
+    bottom: calc(-1 * ${({ theme }) => theme.space[7]});
   }
 `;
 
@@ -64,11 +73,10 @@ const Home = () => (
           <Button as={Link} to="/shelf">
             Open my shelf
           </Button>
-          <Button as={Link} to="/import" $variant="ghost">
+          <Button as={Link} to="/import" $variant="primary">
             Photograph my books
           </Button>
         </Stack>
-        <Socials />
       </Stack>
       <Scene>
         <source media="(min-width: 1024px)" srcSet={illustrations.homeDesktop} />
@@ -78,6 +86,9 @@ const Home = () => (
           alt="Illustration: a reader in a cosy attic next to a figure on a spaceship"
         />
       </Scene>
+      <SocialCorner>
+        <Socials />
+      </SocialCorner>
     </Hero>
   </PageShell>
 );
