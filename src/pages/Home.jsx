@@ -5,6 +5,7 @@ import PageShell from "../components/PageShell";
 import Socials from "../components/Socials";
 import { AccentWord, Button, Heading, Stack, Text, media } from "../design-system";
 import { illustrations } from "../assets";
+import { CameraIcon, OwlIcon, ShelfIcon } from "../components/icons/LineIcons";
 
 const Hero = styled.section`
   position: relative;
@@ -29,6 +30,36 @@ const Intro = styled(Text)`
   line-height: ${({ theme }) => theme.lineHeight.normal};
 `;
 
+/** Three equal CTAs: one row from lg up (each as wide as the widest), stacked below. */
+const Actions = styled.div`
+  display: grid;
+  grid-auto-flow: row;
+  gap: ${({ theme }) => theme.space[3]};
+  width: 100%;
+  ${media.sm} {
+    width: auto;
+    min-width: 20rem;
+  }
+  ${media.lg} {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+  > * {
+    width: 100%;
+  }
+`;
+
+const Microcopy = styled(Text)`
+  font-size: ${({ theme }) => theme.fontSize.sm};
+  color: ${({ theme }) => theme.color.textMuted};
+`;
+
+const ctas = [
+  { to: "/attic", label: "Open my attic", tint: "marigold", Icon: ShelfIcon },
+  { to: "/owl", label: "Ask the attic dweller", tint: "coral", Icon: OwlIcon },
+  { to: "/import", label: "Photograph my books", tint: "pine", Icon: CameraIcon },
+];
+
 const Scene = styled.picture`
   display: block;
   img {
@@ -37,7 +68,9 @@ const Scene = styled.picture`
   }
   ${media.lg} {
     position: absolute;
-    left: 0;
+    /* Narrower than the hero so the attic roof clears the CTA row; step 3 redraws the scene. */
+    left: auto;
+    width: 82%;
     right: 0;
     bottom: 0;
     z-index: -1;
@@ -63,21 +96,19 @@ const Home = () => (
           <AccentWord accent={[1, 5]}>ATTIC</AccentWord>
         </Title>
         <Intro>
-          A cosy attic for your reading life. Tell it a mood and it finds your next book. Show it your bookshelf and it
-          draws your library, one spine at a time. Pin the articles that stay with you, with what you thought.
+          A quiet attic for your reading life. Drop in the books, quotes, notes and articles that stay with you, and
+          find them again when you only half remember them.
         </Intro>
         <Stack $gap={3} $align="flex-start">
-          <Stack $direction="row" $gap={3} $wrap>
-            <Button as={Link} to="/ask" $variant="primary">
-              Ask the attic
-            </Button>
-            <Button as={Link} to="/shelf">
-              Open my shelf
-            </Button>
-          </Stack>
-          <Button as={Link} to="/import" $variant="solid">
-            Photograph my books
-          </Button>
+          <Actions>
+            {ctas.map(({ to, label, tint, Icon }) => (
+              <Button key={to} as={Link} to={to} $variant="tinted" $tint={tint}>
+                <Icon />
+                {label}
+              </Button>
+            ))}
+          </Actions>
+          <Microcopy>Everything you save lives here. Ask the owl to find it.</Microcopy>
         </Stack>
       </Stack>
       <Scene>

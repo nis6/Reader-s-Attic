@@ -23,6 +23,17 @@ const variants = {
       background: ${({ theme }) => theme.color.accent.beige};
     }
   `,
+  /** Outline at rest; fills with an accent on hover and focus. Pick the accent with $tint. */
+  tinted: css`
+    border: 1px solid ${({ theme }) => theme.color.textMuted};
+    color: ${({ theme }) => theme.color.text};
+    &:hover:not(:disabled),
+    &:focus-visible {
+      background: ${({ theme, $tint = "marigold" }) => theme.color.accent[$tint]};
+      border-color: ${({ theme, $tint = "marigold" }) => theme.color.accent[$tint]};
+      color: ${({ theme, $tint = "marigold" }) => theme.color.onAccent[$tint]};
+    }
+  `,
   ghost: css`
     color: ${({ theme }) => theme.color.textSubtle};
     &:hover:not(:disabled) {
@@ -37,12 +48,16 @@ const sizes = {
     font-size: ${({ theme }) => theme.fontSize.sm};
   `,
   md: css`
+    min-height: 2.75rem; /* 44px touch target */
     padding: ${({ theme }) => `${theme.space[2]} ${theme.space[5]}`};
     font-size: ${({ theme }) => theme.fontSize.md};
   `,
 };
 
-/** Button. Props: variant = "outline" | "solid" | "primary" | "ghost", size = "sm" | "md" */
+/**
+ * Button. Props: $variant = "outline" | "tinted" | "solid" | "primary" | "ghost", $size = "sm" | "md",
+ * $tint = accent name for "tinted" (marigold | coral | pine | beige).
+ */
 const Button = styled.button.attrs(({ type }) => ({ type: type || "button" }))`
   display: inline-flex;
   align-items: center;
@@ -58,6 +73,12 @@ const Button = styled.button.attrs(({ type }) => ({ type: type || "button" }))`
     border-color ${({ theme }) => theme.motion.base},
     color ${({ theme }) => theme.motion.base},
     transform ${({ theme }) => theme.motion.fast};
+  &:focus-visible {
+    border-radius: ${({ theme }) => theme.radius.pill};
+    box-shadow:
+      0 0 0 2px ${({ theme }) => theme.color.bg},
+      0 0 0 4px ${({ theme }) => theme.color.focus};
+  }
   &:active:not(:disabled) {
     transform: translateY(1px);
   }

@@ -36,6 +36,13 @@ export const color = {
     marigold: palette.marigold,
     beige: palette.beige,
   },
+  /** Readable text on each accent fill (AA): dark ink on marigold and coral, ivory on pine. */
+  onAccent: {
+    coral: palette.midnight,
+    pine: palette.ivory,
+    marigold: palette.midnight,
+    beige: palette.midnight,
+  },
   danger: palette.coral,
   overlay: "rgba(5, 12, 13, 0.72)",
   /** Reading status, used by the shelf, chips and the progress bar */
