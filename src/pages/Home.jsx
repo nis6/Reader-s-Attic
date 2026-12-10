@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import PageShell from "../components/PageShell";
 import Socials from "../components/Socials";
 import { AccentWord, Button, Heading, Stack, Text, media } from "../design-system";
-import { illustrations } from "../assets";
+import HeroScene from "../components/hero/HeroScene";
 import { CameraIcon, OwlIcon, ShelfIcon } from "../components/icons/LineIcons";
 
 const Hero = styled.section`
@@ -61,20 +61,34 @@ const ctas = [
   { to: "/import", label: "Photograph my books", tint: "pine", Icon: CameraIcon },
 ];
 
-const Scene = styled.picture`
-  display: block;
-  img {
-    width: 100%;
-    height: auto;
+const Scene = styled.div`
+  .wide {
+    display: none;
+  }
+  .stacked {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+  ${media.md} {
+    .stacked {
+      max-width: 28rem;
+      margin-inline: auto 0;
+      margin-top: calc(-1 * ${({ theme }) => theme.space[9]});
+    }
   }
   ${media.lg} {
     position: absolute;
-    /* Narrower than the hero so the attic roof clears the CTA row; step 3 redraws the scene. */
-    left: auto;
-    width: 82%;
+    /* Narrower than the hero so the attic roof clears the CTA row. */
+    left: 18%;
     right: 0;
     bottom: 0;
     z-index: -1;
+    .wide {
+      display: block;
+    }
+    .stacked {
+      display: none;
+    }
   }
 `;
 
@@ -113,12 +127,12 @@ const Home = () => (
         </Stack>
       </Stack>
       <Scene>
-        <source media="(min-width: 1024px)" srcSet={illustrations.homeDesktop} />
-        <source media="(min-width: 600px)" srcSet={illustrations.homeTablet} />
-        <img
-          src={illustrations.homeMobile}
-          alt="Illustration: a reader in a cosy attic next to a figure on a spaceship"
-        />
+        <div className="wide">
+          <HeroScene layout="wide" />
+        </div>
+        <div className="stacked">
+          <HeroScene layout="stacked" />
+        </div>
       </Scene>
       <SocialCorner>
         <Socials />
