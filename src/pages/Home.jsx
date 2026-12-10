@@ -66,14 +66,16 @@ const Home = () => (
           A cosy attic for your reading life. Tell it a mood and it finds your next book. Show it your bookshelf and it
           draws your library, one spine at a time. Pin the articles that stay with you, with what you thought.
         </Intro>
-        <Stack $direction="row" $gap={3} $wrap>
-          <Button as={Link} to="/ask" $variant="solid">
-            Ask the attic
-          </Button>
-          <Button as={Link} to="/shelf">
-            Open my shelf
-          </Button>
-          <Button as={Link} to="/import" $variant="primary">
+        <Stack $gap={3} $align="flex-start">
+          <Stack $direction="row" $gap={3} $wrap>
+            <Button as={Link} to="/ask" $variant="primary">
+              Ask the attic
+            </Button>
+            <Button as={Link} to="/shelf">
+              Open my shelf
+            </Button>
+          </Stack>
+          <Button as={Link} to="/import" $variant="solid">
             Photograph my books
           </Button>
         </Stack>
