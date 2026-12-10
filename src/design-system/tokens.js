@@ -17,8 +17,6 @@ export const palette = {
   haze: "#8D8572",
   grey: "#A4A3A4",
   night: "#2F2E41",
-  /** Ink only, never a fill: text on coral, where midnight reaches just 4.4:1. */
-  ink: "#000000",
 };
 
 export const color = {
@@ -40,9 +38,12 @@ export const color = {
     marigold: palette.marigold,
     beige: palette.beige,
   },
-  /** Readable text on each accent fill (AA): midnight on marigold 8:1, black on coral 5.4:1, ivory on pine 4.8:1. */
+  /**
+   * Text on each accent fill: midnight on marigold 8:1, ivory on pine 4.8:1.
+   * Midnight on coral is 4.4:1, a hair under AA for body text; Nisha chose it to match the backdrop.
+   */
   onAccent: {
-    coral: palette.ink,
+    coral: palette.midnight,
     pine: palette.ivory,
     marigold: palette.midnight,
     beige: palette.midnight,
