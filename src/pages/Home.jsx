@@ -18,6 +18,13 @@ const Hero = styled.section`
   }
 `;
 
+/* Sits above the scene, but only as wide as its content, so the attic card underneath stays clickable. */
+const Copy = styled(Stack)`
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+`;
+
 const Title = styled(Heading)`
   font-size: ${({ theme }) => theme.fontSize.display};
   font-weight: ${({ theme }) => theme.fontWeight.regular};
@@ -82,7 +89,7 @@ const Scene = styled.div`
     left: 18%;
     right: 0;
     bottom: 0;
-    z-index: -1;
+    z-index: 0;
     .wide {
       display: block;
     }
@@ -104,7 +111,7 @@ const SocialCorner = styled.div`
 const Home = () => (
   <PageShell wide hideFooter>
     <Hero>
-      <Stack $gap={5} $align="flex-start">
+      <Copy $gap={5} $align="flex-start">
         <Title as="h1">
           Reader&apos;s
           <br />
@@ -125,7 +132,7 @@ const Home = () => (
           </Actions>
           <Microcopy>Everything you save lives here. Ask the owl to find it.</Microcopy>
         </Stack>
-      </Stack>
+      </Copy>
       <Scene>
         <div className="wide">
           <HeroScene layout="wide" />
