@@ -73,10 +73,16 @@ const Tooltip = styled.span`
   transition: opacity ${({ theme }) => theme.motion.base};
 `;
 
+/* The tooltip shows on mouse hover and keyboard focus, never after a tap, and hides while the menu is open. */
 const Toggle = styled.div`
   position: relative;
-  &:hover ${Tooltip}, &:focus-within ${Tooltip} {
-    opacity: 1;
+  @media (hover: hover) {
+    &:hover ${Tooltip} {
+      opacity: ${({ $open }) => ($open ? 0 : 1)};
+    }
+  }
+  &:has(:focus-visible) ${Tooltip} {
+    opacity: ${({ $open }) => ($open ? 0 : 1)};
   }
 `;
 
@@ -224,7 +230,7 @@ const Navbar = () => {
         </Blob>
       )}
       <MenuArea ref={menuRef} aria-label="Main">
-        <Toggle>
+        <Toggle $open={open}>
           <IconButton
             ref={toggleRef}
             aria-label="Menu"
