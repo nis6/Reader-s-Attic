@@ -27,9 +27,9 @@ const LAYOUTS = {
     atticAt: [0, 0],
     outsideAt: [-480, 350],
     floor: "M380 339H885",
-    // The figure walks right along a paved strip off the ellipse, then up a line to the attic floor
-    drop: "M872 339V645",
-    walk: "M780 631H872M778 645H872M801 631V645M824 631V645M847 631V645",
+    // The figure walks left along a paved strip off the ellipse, then up a line to the attic floor
+    drop: "M392 339V645",
+    walk: "M490 631H392M492 645H392M469 631V645M446 631V645M423 631V645",
   },
 };
 
