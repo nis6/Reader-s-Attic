@@ -1,6 +1,6 @@
 import React, { useId } from "react";
 import styled, { css, keyframes, useTheme } from "styled-components";
-import { attic, connector, outside, roof } from "./scenePaths";
+import { attic, outside, roof } from "./scenePaths";
 import PinnedIndexCard from "./PinnedIndexCard";
 
 /**
@@ -27,12 +27,39 @@ const LAYOUTS = {
     atticAt: [0, 0],
     outsideAt: [-480, 350],
     floor: "M380 339H885",
+    // The figure walks right along a paved strip off the ellipse, then up a line to the attic floor
+    drop: "M872 339V645",
+    walk: "M780 631H872M778 645H872M801 631V645M824 631V645M847 631V645",
   },
 };
 
 /** The white picture frame on the attic wall; the pinned index card takes its place. */
 const FRAME_KEYS = new Set([40, 41, 44, 45, 48, 49, 50, 53].map((i) => `attic-${i}`));
 const CARD = { x: 676, y: 216, w: 46 };
+
+/**
+ * A paved path from the attic floor to the edge of the feed's ellipse (desktop only).
+ * Two edges plus paving-slab joints, so it reads as a pavement rather than a triangle.
+ */
+// Wide at the attic, narrowing toward the feed, with joints closer together in the distance (perspective).
+const PAVE = {
+  from: [
+    [888, 339],
+    [980, 339],
+  ],
+  to: [
+    [1008, 303.5],
+    [1038, 307.5],
+  ],
+  joints: [0.32, 0.57, 0.75, 0.88],
+};
+const lerp = (a, b, t) => a + (b - a) * t;
+const at = (edge, t) => [lerp(PAVE.from[edge][0], PAVE.to[edge][0], t), lerp(PAVE.from[edge][1], PAVE.to[edge][1], t)];
+const pavement = [
+  `M${PAVE.from[0].join(" ")}L${PAVE.to[0].join(" ")}`,
+  `M${PAVE.from[1].join(" ")}L${PAVE.to[1].join(" ")}`,
+  ...PAVE.joints.map((t) => `M${at(0, t).join(" ")}L${at(1, t).join(" ")}`),
+].join("");
 
 const pulse = keyframes`
   0%, 100% { opacity: 0.55; }
@@ -113,6 +140,8 @@ const HeroScene = ({ layout = "wide", withCard = true, coolFeed = true }) => {
           </clipPath>
         </defs>
 
+        {L.drop && <path d={L.drop} stroke={theme.color.text} />}
+        {L.walk && <path d={L.walk} stroke={theme.color.text} strokeLinecap="round" />}
         {/* Outside: the feed (original art) */}
         <g transform={`translate(${L.outsideAt.join(" ")})`}>
           {/* The figure and the feed dim; Nisha's white curves stay bright */}
@@ -133,7 +162,7 @@ const HeroScene = ({ layout = "wide", withCard = true, coolFeed = true }) => {
           <Art items={atticItems} colour={colour} />
         </g>
 
-        {layout === "wide" && <Art items={connector} colour={colour} />}
+        {layout === "wide" && <path d={pavement} stroke={theme.color.text} strokeLinecap="round" fill="none" />}
       </Svg>
       {withCard && (
         <PinnedIndexCard
