@@ -20,7 +20,7 @@ const LAYOUTS = {
     viewBox: "0 0 1292 356",
     atticAt: [0, 0],
     outsideAt: [0, 0],
-    floor: "M0 339H919",
+    floor: "M0 339H885",
   },
   stacked: {
     viewBox: "380 60 540 645",
@@ -38,28 +38,51 @@ const FRAME_KEYS = new Set([40, 41, 44, 45, 48, 49, 50, 53].map((i) => `attic-${
 const CARD = { x: 676, y: 216, w: 46 };
 
 /**
- * A paved path from the attic floor to the edge of the feed's ellipse (desktop only).
- * Two edges plus paving-slab joints, so it reads as a pavement rather than a triangle.
+ * A paved path from the attic's far corner to the front of the feed's ellipse (desktop only).
+ * Slabs laid in a running bond (rows alternate 2 and 3 stones), shrinking with distance, so it reads
+ * as pavement rather than a ladder.
  */
-// Wide at the attic, narrowing toward the feed, with joints closer together in the distance (perspective).
 const PAVE = {
-  from: [
-    [888, 339],
-    [980, 339],
+  near: [
+    [868, 347],
+    [968, 347],
   ],
-  to: [
-    [1008, 303.5],
-    [1038, 307.5],
+  far: [
+    [1003, 303.5],
+    [1041, 307.5],
   ],
-  joints: [0.32, 0.57, 0.75, 0.88],
+  rows: [0, 0.27, 0.49, 0.67, 0.81, 0.92, 1],
+  gap: 1.6,
 };
 const lerp = (a, b, t) => a + (b - a) * t;
-const at = (edge, t) => [lerp(PAVE.from[edge][0], PAVE.to[edge][0], t), lerp(PAVE.from[edge][1], PAVE.to[edge][1], t)];
-const pavement = [
-  `M${PAVE.from[0].join(" ")}L${PAVE.to[0].join(" ")}`,
-  `M${PAVE.from[1].join(" ")}L${PAVE.to[1].join(" ")}`,
-  ...PAVE.joints.map((t) => `M${at(0, t).join(" ")}L${at(1, t).join(" ")}`),
-].join("");
+const mix = (p, q, t) => [lerp(p[0], q[0], t), lerp(p[1], q[1], t)];
+const edge = (side, t) => mix(PAVE.near[side], PAVE.far[side], t);
+/** Shrink a quad toward its centre so neighbouring slabs show a joint. */
+const inset = (quad, d) => {
+  const cx = quad.reduce((n, p) => n + p[0], 0) / 4;
+  const cy = quad.reduce((n, p) => n + p[1], 0) / 4;
+  return quad.map(([x, y]) => {
+    const len = Math.hypot(x - cx, y - cy) || 1;
+    return [x - ((x - cx) / len) * d, y - ((y - cy) / len) * d];
+  });
+};
+const slabs = PAVE.rows.slice(0, -1).flatMap((t0, i) => {
+  const t1 = PAVE.rows[i + 1];
+  const cuts = i % 2 ? [0, 0.5, 1] : [0, 0.3, 0.68, 1];
+  const scale = 1 - t0 * 0.6; // joints thin out in the distance
+  return cuts.slice(0, -1).map((s0, j) => {
+    const s1 = cuts[j + 1];
+    const quad = [
+      mix(edge(0, t0), edge(1, t0), s0),
+      mix(edge(0, t0), edge(1, t0), s1),
+      mix(edge(0, t1), edge(1, t1), s1),
+      mix(edge(0, t1), edge(1, t1), s0),
+    ];
+    return `M${inset(quad, PAVE.gap * scale)
+      .map((p) => p.map((n) => n.toFixed(1)).join(" "))
+      .join("L")}Z`;
+  });
+});
 
 const pulse = keyframes`
   0%, 100% { opacity: 0.55; }
@@ -162,7 +185,13 @@ const HeroScene = ({ layout = "wide", withCard = true, coolFeed = true }) => {
           <Art items={atticItems} colour={colour} />
         </g>
 
-        {layout === "wide" && <path d={pavement} stroke={theme.color.text} strokeLinecap="round" fill="none" />}
+        {layout === "wide" && (
+          <g fill={theme.color.surfaceRaised} stroke={theme.color.text} strokeWidth="0.8" strokeLinejoin="round">
+            {slabs.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </g>
+        )}
       </Svg>
       {withCard && (
         <PinnedIndexCard
