@@ -23,13 +23,13 @@ const LAYOUTS = {
     floor: "M0 339H885",
   },
   stacked: {
-    viewBox: "380 60 540 645",
+    viewBox: "380 60 540 735",
     atticAt: [0, 0],
-    outsideAt: [-480, 350],
+    outsideAt: [-480, 440],
     floor: "M380 339H885",
     // The figure walks left along a paved strip off the ellipse, then up a line to the attic floor
-    drop: "M392 339V645",
-    walk: "M490 631H392M492 645H392M469 631V645M446 631V645M423 631V645",
+    drop: "M392 339V735",
+    walk: "M490 721H392M492 735H392M469 721V735M446 721V735M423 721V735",
   },
 };
 
