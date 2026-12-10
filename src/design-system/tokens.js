@@ -26,6 +26,8 @@ export const color = {
   text: palette.ivory,
   textMuted: palette.ivoryMuted,
   textSubtle: palette.grey,
+  /** Quiet but AA on raised surfaces and the menu blob (8.7:1), for resting nav labels. */
+  textSoft: palette.sand,
   textOnLight: palette.midnight,
   border: "rgba(245, 249, 233, 0.16)",
   borderStrong: palette.ivory,
@@ -35,6 +37,16 @@ export const color = {
     pine: palette.pine,
     marigold: palette.marigold,
     beige: palette.beige,
+  },
+  /**
+   * Text on each accent fill: midnight on marigold 8:1, ivory on pine 4.8:1.
+   * Midnight on coral is 4.4:1, a hair under AA for body text; Nisha chose it to match the backdrop.
+   */
+  onAccent: {
+    coral: palette.midnight,
+    pine: palette.ivory,
+    marigold: palette.midnight,
+    beige: palette.midnight,
   },
   danger: palette.coral,
   overlay: "rgba(5, 12, 13, 0.72)",

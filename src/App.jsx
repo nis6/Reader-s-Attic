@@ -27,6 +27,9 @@ const App = () => (
               <Route path="/shelf" element={<Shelf />} />
               <Route path="/import" element={<Import />} />
               <Route path="/clippings" element={<Clippings />} />
+              {/* Placeholders until the attic view and the owl are built (steps 6 and 7) */}
+              <Route path="/attic" element={<Navigate to="/shelf" replace />} />
+              <Route path="/owl" element={<Navigate to="/ask" replace />} />
               <Route path="/favourites" element={<Navigate to="/shelf" replace />} />
               <Route path="/design-system" element={<DesignSystem />} />
               <Route path="*" element={<NotFound />} />
