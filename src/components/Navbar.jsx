@@ -133,7 +133,7 @@ const MenuGrid = styled.ul`
     margin-top: -1px;
   }
   li:nth-child(4) {
-    border-left: 1px solid ${({ theme }) => theme.color.border};
+    ${divider("left", "beige")}
     margin-left: -1px;
   }
 `;
@@ -153,22 +153,12 @@ const MenuLink = styled(NavLink)`
   &.active {
     color: ${({ theme }) => theme.color.text};
   }
-`;
-
-const QuietLink = styled(NavLink)`
-  font-size: ${({ theme }) => theme.fontSize.xs};
-  letter-spacing: 0.04em;
-  color: ${({ theme }) => theme.color.textSubtle};
-  padding: ${({ theme }) => theme.space[2]};
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  &:hover,
-  &:focus-visible,
-  &.active {
-    color: ${({ theme }) => theme.color.text};
+  /* No focus box (Nisha's call): focus shows as ivory text, an underline and the lit divider. */
+  &:focus-visible {
+    box-shadow: none;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: ${({ theme }) => theme.color.focus};
+    text-underline-offset: 6px;
   }
 `;
 
@@ -176,6 +166,7 @@ const links = [
   { to: "/attic", label: "My attic" },
   { to: "/clippings", label: "Clippings" },
   { to: "/owl", label: "Ask the owl" },
+  { to: "/design-system", label: "Behind the attic" },
 ];
 
 const Navbar = () => {
@@ -255,11 +246,7 @@ const Navbar = () => {
                   </MenuLink>
                 </li>
               ))}
-              <li aria-hidden="true" />
             </MenuGrid>
-            <QuietLink to="/design-system" end>
-              Behind the attic
-            </QuietLink>
           </MenuPanel>
         )}
       </MenuArea>
