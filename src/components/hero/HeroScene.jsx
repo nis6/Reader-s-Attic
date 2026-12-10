@@ -7,7 +7,8 @@ import PinnedIndexCard from "./PinnedIndexCard";
  * The home hero scene, drawn inline so parts can be recoloured and animated.
  *
  * Inside the attic: a warm marigold glow that breathes, and a flickering lamp cone.
- * Outside (the figure in the feed) is Nisha's original art, unchanged for now.
+ * Outside (the figure in the feed) is Nisha's original art with its curves and lines; coolFeed dims it and swaps
+ * its marigold for haze, so the attic is the only warm light.
  *
  * layout="wide"    desktop: attic and feed side by side on one floor line
  * layout="stacked" tablet and phone: attic up top, the feed below
@@ -77,12 +78,12 @@ const Svg = styled.svg`
   }
 `;
 
-const Art = ({ items, colour }) =>
+const Art = ({ items, colour, cool = true }) =>
   items.map(({ key, d, fill, stroke, opacity, token }) => (
-    <path key={key} d={d} fill={token ? colour(token) : fill || "none"} stroke={stroke} opacity={opacity} />
+    <path key={key} d={d} fill={cool && token ? colour(token) : fill || "none"} stroke={stroke} opacity={opacity} />
   ));
 
-const HeroScene = ({ layout = "wide", withCard = true }) => {
+const HeroScene = ({ layout = "wide", withCard = true, coolFeed = true }) => {
   const theme = useTheme();
   const id = useId().replace(/:/g, "");
   const L = LAYOUTS[layout];
@@ -114,7 +115,11 @@ const HeroScene = ({ layout = "wide", withCard = true }) => {
 
         {/* Outside: the feed (original art) */}
         <g transform={`translate(${L.outsideAt.join(" ")})`}>
-          <Art items={outside} colour={colour} />
+          {/* The figure and the feed dim; Nisha's white curves stay bright */}
+          <g opacity={coolFeed ? 0.62 : 1}>
+            <Art items={outside.filter((p) => !p.stroke)} colour={colour} cool={coolFeed} />
+          </g>
+          <Art items={outside.filter((p) => p.stroke)} colour={colour} />
         </g>
 
         <g transform={`translate(${L.atticAt.join(" ")})`}>
