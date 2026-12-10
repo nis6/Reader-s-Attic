@@ -16,6 +16,13 @@ const variants = {
       background: ${({ theme }) => theme.color.accent.beige};
     }
   `,
+  primary: css`
+    background: ${({ theme }) => theme.color.accent.marigold};
+    color: ${({ theme }) => theme.color.textOnLight};
+    &:hover:not(:disabled) {
+      background: ${({ theme }) => theme.color.accent.beige};
+    }
+  `,
   ghost: css`
     color: ${({ theme }) => theme.color.textSubtle};
     &:hover:not(:disabled) {
@@ -35,7 +42,7 @@ const sizes = {
   `,
 };
 
-/** Button. Props: variant = "outline" | "solid" | "ghost", size = "sm" | "md" */
+/** Button. Props: variant = "outline" | "solid" | "primary" | "ghost", size = "sm" | "md" */
 const Button = styled.button.attrs(({ type }) => ({ type: type || "button" }))`
   display: inline-flex;
   align-items: center;

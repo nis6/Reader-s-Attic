@@ -24,9 +24,9 @@ const Title = styled(Heading)`
 `;
 
 const Intro = styled(Text)`
-  max-width: 26rem;
-  font-size: ${({ theme }) => theme.fontSize.lg};
-  line-height: ${({ theme }) => theme.lineHeight.relaxed};
+  max-width: 28rem;
+  font-size: ${({ theme }) => theme.fontSize.md};
+  line-height: ${({ theme }) => theme.lineHeight.normal};
 `;
 
 const Scene = styled.picture`
@@ -44,6 +44,15 @@ const Scene = styled.picture`
   }
 `;
 
+const SocialCorner = styled.div`
+  justify-self: end;
+  ${media.lg} {
+    position: absolute;
+    right: 0;
+    bottom: calc(-1 * ${({ theme }) => theme.space[7]});
+  }
+`;
+
 const Home = () => (
   <PageShell wide hideFooter>
     <Hero>
@@ -57,18 +66,19 @@ const Home = () => (
           A cosy attic for your reading life. Tell it a mood and it finds your next book. Show it your bookshelf and it
           draws your library, one spine at a time. Pin the articles that stay with you, with what you thought.
         </Intro>
-        <Stack $direction="row" $gap={3} $wrap>
-          <Button as={Link} to="/ask" $variant="solid">
-            Ask the attic
-          </Button>
-          <Button as={Link} to="/shelf">
-            Open my shelf
-          </Button>
-          <Button as={Link} to="/import" $variant="ghost">
+        <Stack $gap={3} $align="flex-start">
+          <Stack $direction="row" $gap={3} $wrap>
+            <Button as={Link} to="/ask" $variant="primary">
+              Ask the attic
+            </Button>
+            <Button as={Link} to="/shelf">
+              Open my shelf
+            </Button>
+          </Stack>
+          <Button as={Link} to="/import" $variant="solid">
             Photograph my books
           </Button>
         </Stack>
-        <Socials />
       </Stack>
       <Scene>
         <source media="(min-width: 1024px)" srcSet={illustrations.homeDesktop} />
@@ -78,6 +88,9 @@ const Home = () => (
           alt="Illustration: a reader in a cosy attic next to a figure on a spaceship"
         />
       </Scene>
+      <SocialCorner>
+        <Socials />
+      </SocialCorner>
     </Hero>
   </PageShell>
 );

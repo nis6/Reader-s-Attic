@@ -6,7 +6,23 @@ I designed the screens, the illustrated scenes and the design system in Figma, t
 
 ![The living shelf](docs/screenshots/shelf.png)
 
-**Live demo:** _coming soon_ · **Figma:** [Reader's Attic](https://www.figma.com/file/0uttYmHnnO2NUIYM47Xo33/Library-App?node-id=83%3A1522)
+**Live demo:** [readers-attic.netlify.app](https://readers-attic.netlify.app) · **Figma:** [Reader's Attic](https://www.figma.com/file/0uttYmHnnO2NUIYM47Xo33/Library-App?node-id=83%3A1522)
+
+## The idea
+
+Reader's Attic is a **commonplace book for your reading life**: one cosy place for everything you read and what it meant to you.
+
+- **Books** live on a shelf you can see, drawn from the books you actually own or want to read.
+- **Clippings** hold the articles, essays and Substack posts that stayed with you, each pinned with your own thought.
+- **Quotes** sit on index cards, so the lines you underline don't get lost.
+- **AI is a quiet librarian, not the main act.** It suggests books for a mood, reads a photo of your shelf and (later) suggests links between things you saved. You always confirm before anything is added.
+
+**Where it's going next**
+
+1. **Chrome extension:** save any page to the attic from the toolbar (built, in review).
+2. **Sign in with Google and sync:** the same attic on every device (built, in review).
+3. **Red string:** a corkboard where the attic suggests connections between books, clippings and quotes, and you decide which ones to keep.
+4. **Keepsakes:** tickets, notes and other small things that belong with a book.
 
 ## What it does
 
@@ -46,7 +62,7 @@ Every screen is built from a small design system in [`src/design-system`](src/de
 - **Generative spines** ([`spine.js`](src/lib/spine.js)): seeded PRNG, six patterns, spine ink and status colours are tokens too.
 - **Motion:** `fast` to `slower` durations, a calm ease, one spring reserved for pulling a spine off the shelf, and a stagger step for lists.
 - **Illustrations:** every illustration, including the logo, was composed by me. I started from free SVG assets, then modified, restructured and recomposed them into new scenes in this palette.
-- **Components:** `Button` (solid, outline and ghost), `IconButton`, `Heading`, `Text`, `Eyebrow`, `AccentWord`, `Container`, `Stack`, `Card`, `SearchField`, `EmptyState`, `Skeleton` and `Modal`.
+- **Components:** `Button` (primary, solid, outline and ghost), `IconButton`, `Heading`, `Text`, `Eyebrow`, `AccentWord`, `Container`, `Stack`, `Card`, `SearchField`, `EmptyState`, `Skeleton` and `Modal`.
 
 ```jsx
 import { Button, Card, Heading, Text } from "./design-system";
@@ -65,10 +81,10 @@ React 18, React Router 6, styled-components 6, Vite, Netlify Functions, Groq (gp
 ```
 src/
   design-system/   tokens, theme, global styles, components
-  components/      app parts: Navbar, BookCard, BookGrid, PreviewModal, PageShell
-  pages/           Home, Search, Favourites, DesignSystem, NotFound
+  components/      app parts: Navbar, BookCard, BookGrid, PreviewModal, PageShell, Spine, Clipping, PushPin
+  pages/           Home, Search, Ask, Shelf, Import, Clippings, DesignSystem, NotFound
   hooks/           useBookSearch (fetch, loading and error states, retry, cancels stale requests)
-  context/         ShelfContext (statuses, progress, notes, owned copies; localStorage + cross-tab sync)
+  context/         ShelfContext (statuses, progress, notes, owned copies) and ClippingsContext; localStorage + cross-tab sync
   lib/             spine generator, AI client, Google Books client, embedded viewer loader
 netlify/
   functions/       ask-attic (mood → picks), read-shelf (photo → titles), unfurl (link → title, site, image)
