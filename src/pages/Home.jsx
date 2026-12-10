@@ -46,6 +46,7 @@ const Actions = styled.div`
   }
   > * {
     width: 100%;
+    padding-inline: ${({ theme }) => theme.space[4]};
   }
 `;
 

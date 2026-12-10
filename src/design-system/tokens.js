@@ -17,6 +17,8 @@ export const palette = {
   haze: "#8D8572",
   grey: "#A4A3A4",
   night: "#2F2E41",
+  /** Ink only, never a fill: text on coral, where midnight reaches just 4.4:1. */
+  ink: "#000000",
 };
 
 export const color = {
@@ -26,6 +28,8 @@ export const color = {
   text: palette.ivory,
   textMuted: palette.ivoryMuted,
   textSubtle: palette.grey,
+  /** Quiet but AA on raised surfaces and the menu blob (8.7:1), for resting nav labels. */
+  textSoft: palette.sand,
   textOnLight: palette.midnight,
   border: "rgba(245, 249, 233, 0.16)",
   borderStrong: palette.ivory,
@@ -36,9 +40,9 @@ export const color = {
     marigold: palette.marigold,
     beige: palette.beige,
   },
-  /** Readable text on each accent fill (AA): dark ink on marigold and coral, ivory on pine. */
+  /** Readable text on each accent fill (AA): midnight on marigold 8:1, black on coral 5.4:1, ivory on pine 4.8:1. */
   onAccent: {
-    coral: palette.midnight,
+    coral: palette.ink,
     pine: palette.ivory,
     marigold: palette.midnight,
     beige: palette.midnight,
