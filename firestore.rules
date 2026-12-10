@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Reader's Attic: every reader can read and write only their own shelf and clippings.
+// Paste this into Firebase console → Firestore Database → Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{collection}/{itemId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && collection in ['shelf', 'clippings']
+        && request.resource.size() < 60;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

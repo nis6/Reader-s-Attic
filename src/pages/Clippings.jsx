@@ -102,6 +102,7 @@ const Composer = ({ initial, onPinned }) => {
     }
     const existing = findByUrl(meta.url ?? link);
     setDraft({
+      kind: "article",
       url: meta.url ?? link,
       site: meta.site ?? "",
       author: meta.author ?? "",
@@ -274,6 +275,7 @@ const Clippings = () => {
   const { clippings, pin } = useClippings();
   const [openId, setOpenId] = useState(null);
   const [filter, setFilter] = useState("");
+  const [kind, setKind] = useState("all");
   const bookmarkRef = useRef(null);
 
   // Keep what the bookmarklet sent, then tidy the URL so a refresh doesn't re-open the composer.
@@ -294,9 +296,10 @@ const Clippings = () => {
 
   const shown = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    if (!q) return clippings;
-    return clippings.filter((c) => [c.title, c.site, c.thought, c.quote].some((v) => v?.toLowerCase().includes(q)));
-  }, [clippings, filter]);
+    return clippings
+      .filter((c) => kind === "all" || (c.kind ?? "article") === kind)
+      .filter((c) => !q || [c.title, c.site, c.thought, c.quote].some((v) => v?.toLowerCase().includes(q)));
+  }, [clippings, filter, kind]);
 
   return (
     <PageShell>
@@ -345,9 +348,23 @@ const Clippings = () => {
         ) : (
           <Stack $gap={4}>
             <Stack $direction="row" $justify="space-between" $align="center" $wrap style={{ gap: "1rem" }}>
-              <Text $tone="muted" $size="sm">
-                {clippings.length} {clippings.length === 1 ? "clipping" : "clippings"} pinned
-              </Text>
+              <Stack $direction="row" $gap={2} $wrap role="group" aria-label="Show">
+                {[
+                  ["all", `All · ${clippings.length}`],
+                  ["article", `Articles · ${clippings.filter((c) => (c.kind ?? "article") === "article").length}`],
+                  ["quote", `Quotes · ${clippings.filter((c) => c.kind === "quote").length}`],
+                ].map(([id, label]) => (
+                  <Button
+                    key={id}
+                    $size="sm"
+                    $variant={kind === id ? "solid" : "outline"}
+                    aria-pressed={kind === id}
+                    onClick={() => setKind(id)}
+                  >
+                    {label}
+                  </Button>
+                ))}
+              </Stack>
               <div style={{ width: "min(20rem, 100%)" }}>
                 <label htmlFor="clip-filter" className="visually-hidden">
                   Search your clippings and thoughts
@@ -363,7 +380,7 @@ const Clippings = () => {
             </Stack>
             {shown.length === 0 ? (
               <Text $tone="muted" style={{ paddingBlock: "2rem", textAlign: "center" }}>
-                Nothing on the wall mentions “{filter}”.
+                {filter ? `Nothing on the wall mentions “${filter}”.` : "Nothing here yet."}
               </Text>
             ) : (
               <Wall aria-label="Your clippings">

@@ -134,8 +134,72 @@ const Quote = styled.span`
   border-top: 2px solid ${({ theme }) => theme.color.accent.coral};
 `;
 
+/** A quote saved on its own is an index card: ruled, beige, the passage first and the source small. */
+const Card = styled.div`
+  display: grid;
+  gap: ${({ theme }) => theme.space[3]};
+  padding: ${({ theme }) => `${theme.space[6]} ${theme.space[5]} ${theme.space[5]}`};
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 2.6rem,
+      rgba(219, 84, 97, 0.55) 2.6rem,
+      rgba(219, 84, 97, 0.55) calc(2.6rem + 1px),
+      transparent calc(2.6rem + 1px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(1.6rem - 1px),
+      rgba(11, 122, 117, 0.22) calc(1.6rem - 1px),
+      rgba(11, 122, 117, 0.22) 1.6rem
+    ),
+    ${({ theme }) => theme.color.accent.beige};
+  border-radius: 2px;
+`;
+
+const Passage = styled.span`
+  font-family: ${({ theme }) => theme.font.display};
+  font-size: ${({ theme }) => theme.fontSize.lg};
+  line-height: 1.6rem;
+  &::before {
+    content: "“";
+    color: ${({ theme }) => theme.color.accent.coral};
+  }
+  &::after {
+    content: "”";
+    color: ${({ theme }) => theme.color.accent.coral};
+  }
+`;
+
+const Source = styled.span`
+  font-size: ${({ theme }) => theme.fontSize.xs};
+  color: #5b6661;
+  letter-spacing: 0.04em;
+`;
+
 const Clipping = ({ clip, onOpen, index = 0 }) => {
   const look = clippingLook(clip.id);
+  if (clip.kind === "quote") {
+    return (
+      <Paper
+        type="button"
+        $tilt={look.tilt}
+        onClick={() => onOpen?.(clip)}
+        aria-label={`Quote: ${clip.quote}. From ${clip.title || clip.site}. Open`}
+      >
+        <Pin color={look.pin} $x={look.pinX} size={32} />
+        <Card>
+          <Passage>{clip.quote}</Passage>
+          {clip.thought && <Thought>{clip.thought}</Thought>}
+          <Source>
+            — {clip.title || clip.site}
+            {clip.title && clip.site ? `, ${clip.site}` : ""}
+          </Source>
+        </Card>
+      </Paper>
+    );
+  }
   return (
     <Paper
       type="button"
